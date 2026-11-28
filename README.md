@@ -63,7 +63,6 @@ lib/http.ts
 assets/world-map.svg      mappa del mondo (generata)
 assets/fonts/             woff2 per il sito, ttf per le immagini, licenze OFL
 scripts/build-map.mjs     genera la mappa e lib/map.ts da Natural Earth
-docs/screenshots/         schermate prima e dopo il design
 next.config.ts            header di sicurezza e GEO, rewrite di /favicon.ico
 ```
 
@@ -101,6 +100,8 @@ La pagina è una scheda elettronica: verde del solder mask per la superficie, bi
 - **Movimento** solo nella splash: dissolvenza, zoom della mappa verso l'Italia, pin che cade, anelli che pulsano. Con `prefers-reduced-motion` restano solo i cambi di stato.
 - **Accessibilità.** Coppie di testo sopra AA: bianco su verde 8,7:1, verde chiaro su verde 6,2:1, oro su verde 5,9:1, inchiostro su oro 10,4:1. Testo almeno a 16px, aree cliccabili almeno 48px, focus oro visibile.
 - **Immagini social.** La card OG ripete il poster a quattro righe; le icone portano il marchio LAI.
+
+Le schermate prima e dopo il design non sono nel repository: stanno in `~/orca/regia/.stato/consegne/notyourintelligence/screenshots/`.
 
 Per rigenerare la mappa (i GeoJSON non sono nel repository):
 
