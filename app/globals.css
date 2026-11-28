@@ -1,98 +1,801 @@
-/* Placeholder styles. The design worker replaces this file. */
+/*
+ * Not Your Intelligence: the page as a circuit board.
+ * Solder-mask green for the surface, silkscreen white for the words, ENIG gold for what you touch.
+ * Every text pair is above WCAG AA: silk on mask 8.7:1, silk-dim on mask 6.2:1,
+ * gold on mask 5.9:1, ink on gold 10.4:1, silk on mask-deep 13.3:1.
+ */
 
 :root {
-  color-scheme: light;
-  --ink: #111111;
-  --paper: #ffffff;
-  --link: #0b3a82;
-  --line: #cccccc;
+  color-scheme: dark;
+  --mask: oklch(0.38 0.085 156); /* #0d4f2e */
+  --mask-deep: oklch(0.27 0.06 160); /* #012f1c */
+  --ink: oklch(0.22 0.045 160); /* #032113 */
+  --copper: oklch(0.47 0.1 150); /* #296a3b */
+  --copper-edge: oklch(0.6 0.11 148); /* #4e925a */
+  --silk: oklch(0.965 0.012 110); /* #f4f4eb */
+  --silk-dim: oklch(0.85 0.035 150); /* #bed5c2 */
+  --gold: oklch(0.84 0.13 86); /* #f0c45e */
+  --gold-hi: oklch(0.9 0.12 95); /* #f7dd7d */
+
+  --gutter: clamp(1rem, 3.4vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--mask);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--paper);
+  background: var(--mask);
+  color: var(--silk);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .skip {
   position: absolute;
-  left: 1rem;
-  top: 0;
-  transform: translateY(-120%);
-  background: var(--paper);
+  left: var(--gutter);
+  top: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  background: var(--gold);
   color: var(--ink);
-  z-index: 1;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
 }
 
 .skip:focus {
   transform: none;
 }
 
-main,
-footer {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem;
+/* ---------- Poster: the first screen ---------- */
+
+.poster {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding: var(--gutter);
+  padding-bottom: calc(var(--gutter) * 1.5);
+  overflow-x: clip;
 }
 
-h1 {
-  margin: 0 0 1rem;
-  font-size: 2rem;
-  line-height: 1.2;
-  font-weight: 700;
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.kicker {
-  margin: 0 0 0.75rem;
+.mark,
+.foot-mark {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mark-tag {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.25rem;
+  padding: 0.3rem 0.5rem 0.2rem;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.coords {
+  margin: 0;
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--silk-dim);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  white-space: pre;
+}
+
+/* A fiducial: the round alignment mark printed on circuit boards. */
+.fiducial {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0 34%, transparent 36%);
+  box-shadow: inset 0 0 0 1.5px var(--silk-dim);
+}
+
+.hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(2rem, 5vh, 3.5rem);
+  min-height: 0;
+}
+
+.motto-box {
+  container-type: inline-size;
+}
+
+/*
+ * Each line gets font-size = block width / its width in em, so all four run edge to edge.
+ * The block takes the full width, or less when the free height is the limit (--k = height per width).
+ * Narrow screens: the width, capped by the viewport's height. Wide screens: the box's own height.
+ */
+.motto {
+  --bw: min(100cqw, (100svh - 10rem) / var(--k));
+  width: var(--bw);
+  margin: 0;
+  color: var(--silk);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-kerning: normal;
+}
+
+.motto .line {
+  display: block;
+  margin-inline-start: -0.04em; /* the glyphs' side bearing: the ink lines up with the gutter */
+  white-space: nowrap;
+  font-size: calc(var(--bw) / var(--em));
+  line-height: var(--lh);
+}
+
+.motto .pause {
+  margin-block-end: var(--pause);
+}
+
+.aside {
+  display: grid;
+  gap: 1.5rem;
+  align-content: end;
+  justify-items: start;
+}
+
+.summary {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--silk-dim);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.95rem 1rem 0.95rem 1.125rem;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s var(--ease-quart),
+    box-shadow 0.2s var(--ease-quart);
+}
+
+.cta svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cta:hover {
+  background: var(--gold-hi);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--gold) 30%, transparent);
+}
+
+.cta:focus-visible {
+  outline-color: var(--silk);
+}
+
+@media (min-width: 40rem) {
+  .coords {
+    display: flex;
+  }
+
+  .cta {
+    width: auto;
+    min-width: 20rem;
+  }
+}
+
+@media (min-width: 60rem), (orientation: landscape) and (min-width: 40rem) {
+  .hero {
+    grid-template-columns: 1fr minmax(18rem, 25rem);
+    grid-template-rows: 1fr;
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .motto-box {
+    container-type: size;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    min-height: 12rem;
+  }
+
+  .motto {
+    --bw: min(100cqw, 100cqh / var(--k));
+  }
+
+  .aside {
+    padding-bottom: 0.25rem;
+  }
+
+  .cta {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding: 1.75rem var(--gutter) calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  background: var(--mask-deep);
+  color: var(--silk-dim);
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--silk);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, var(--silk) 45%, transparent);
+  text-underline-offset: 0.35em;
+  transition: color 0.15s;
+}
+
+.foot a:hover {
+  color: var(--gold);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Splash: the map ---------- */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--silk);
+  background-color: var(--mask-deep);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--copper) 70%, transparent) 1px,
+    transparent 1.6px
+  );
+  background-size: 24px 24px;
+  background-position: center;
+  opacity: 0;
+  transition:
+    opacity 0.32s var(--ease-quart),
+    overlay 0.32s allow-discrete,
+    display 0.32s allow-discrete;
+}
+
+.splash[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  opacity: 1;
+}
+
+@starting-style {
+  .splash[open] {
+    opacity: 0;
+  }
+}
+
+.splash::backdrop {
+  background: var(--mask-deep);
+}
+
+.splash-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(var(--gutter) + env(safe-area-inset-top, 0px)) var(--gutter) 0.5rem;
+}
+
+.splash-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--silk-dim);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--silk);
+  font: 600 1rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 30rem) {
+  .close {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .close-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.kbd {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip; /* not a scroll container: a tap or a focus can't slide the map sideways */
+  container: stage / size;
+}
+
+/*
+ * Wide screens: the whole map, contained. Narrow and tall screens: bigger than the screen,
+ * centred on Italy, so the pin isn't a speck. --ix is Italy's x as a fraction of the map.
+ */
+.map {
+  --mw: min(100cqw, 100cqh * var(--ar));
+  --fx: 0.5;
+  --fy: 0.5;
+  --cy: 50%;
+  position: absolute;
+  left: calc(50% - var(--mw) * var(--fx));
+  top: calc(var(--cy) - var(--mw) / var(--ar) * var(--fy));
+  width: var(--mw);
+  aspect-ratio: var(--ar);
+  transform-origin: calc(var(--ix) * 100%) calc(var(--iy) * 100%);
+  transition: transform 1.1s var(--ease-out);
+}
+
+.splash[open] .map {
+  transform: none;
+}
+
+@starting-style {
+  .splash[open] .map {
+    transform: scale(1.06);
+  }
+}
+
+@container stage (aspect-ratio < 1.25) {
+  .map {
+    --mw: min(100cqh * var(--ar) * 0.86, 100cqw * 3.2);
+    --fx: var(--ix);
+    --fy: var(--iy);
+    --cy: 44%;
+  }
+}
+
+.map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pin-wrap {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+
+.pin {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--silk);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pin:focus-visible {
+  outline-offset: 0;
+}
+
+/* The pad: gold ring, dark via in the middle, and two rings pinging out of it. */
+.pin-pad {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink) 0 26%, var(--gold) 30%);
+  box-shadow:
+    0 0 0 3px var(--mask-deep),
+    0 0 0 4.5px var(--gold);
+}
+
+.splash[open] .pin-pad {
+  animation: pin-drop 0.7s var(--ease-out) 0.25s both;
+}
+
+.pin-pad::before,
+.pin-pad::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  animation: pin-ping 2.6s var(--ease-out) 1s infinite;
+}
+
+.pin-pad::after {
+  animation-delay: 2.3s;
+}
+
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.6);
+  }
+}
+
+@keyframes pin-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+/* Label: silkscreen box above the pin, joined to it by a leader line. */
+.pin-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding-bottom: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: -50% 8px;
+  transition:
+    opacity 0.18s var(--ease-quart),
+    translate 0.3s var(--ease-out),
+    visibility 0s linear 0.18s;
+}
+
+.pin-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 1.5px;
+  height: 28px;
+  margin-left: -0.75px;
+  background: var(--silk);
+}
+
+.pin-wrap[data-place="below"] .pin-label {
+  top: 100%;
+  bottom: auto;
+  padding-top: 14px;
+  padding-bottom: 0;
+  translate: -50% -8px;
+}
+
+.pin-wrap[data-place="below"] .pin-label::after {
+  top: -14px;
+  bottom: auto;
+}
+
+.pin-box {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem 0.85rem 0.85rem 1rem;
+  border: 1.5px solid var(--silk);
+  border-radius: 2px;
+  background: var(--mask-deep);
+  box-shadow: 0 18px 40px -12px oklch(0.15 0.04 160 / 0.7);
+  white-space: nowrap;
+}
+
+.pin-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-p {
-  margin: 0 0 1rem;
+.pin-tag {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
 }
 
-a {
-  color: var(--link);
-  text-underline-offset: 0.15em;
+.pin-dot {
+  color: var(--silk-dim);
 }
 
-a:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+.pin-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0 0.85rem 0 1rem;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.cta,
-footer a,
-.skip {
+.pin-go svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pin:focus-visible .pin-label,
+.pin-wrap[data-open] .pin-label {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: -50% 0;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) {
+  .pin:hover .pin-label {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    translate: -50% 0;
+    transition-delay: 0s;
+  }
+
+  .pin:hover .pin-go {
+    background: var(--gold-hi);
+  }
+}
+
+.splash-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  padding: 0.75rem var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+  color: var(--silk-dim);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hint-fallback a {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  min-width: 48px;
+  color: var(--silk);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
-footer {
-  border-top: 1px solid var(--line);
-  padding-top: 1.5rem;
+.hint-fallback a:hover {
+  color: var(--gold);
 }
 
-footer ul {
-  list-style: none;
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hint-pointer,
+  .kbd {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+/* Short screens (a phone on its side): a slimmer frame, more room for the map. */
+@media (max-height: 30rem) {
+  .splash-bar {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0.25rem;
+  }
+
+  .splash-title {
+    font-size: 1.75rem;
+  }
+
+  .splash-hint {
+    padding-top: 0;
+    padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hint-pointer,
+  .hint-touch {
+    display: none;
+  }
+}
+
+/* ---------- Other pages (404) ---------- */
+
+body > main#content:not(.hero) {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2rem;
+  padding: var(--gutter);
+}
+
+body > main#content:not(.hero) h1 {
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+body > main#content:not(.hero) p {
+  margin: 0;
+}
+
+body > main#content:not(.hero) .cta {
+  width: auto;
+}
+
+/* ---------- Less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .splash[open] .map {
+    transform: none;
+  }
+
+  .pin-pad::before {
+    animation: none !important;
+    opacity: 0.6;
+    transform: scale(2);
+  }
+
+  .pin-pad::after {
+    animation: none !important;
+  }
 }

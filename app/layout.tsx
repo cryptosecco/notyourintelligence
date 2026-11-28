@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 
 import { jsonLd } from "@/lib/copy"
+import { display, mono } from "@/lib/fonts"
 import { site, title } from "@/lib/site"
 
 import "./globals.css"
@@ -53,14 +54,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111111",
+  themeColor: "#0d4f2e",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const structuredData = JSON.stringify(jsonLd()).replace(/</g, "\\u003c")
 
   return (
-    <html lang={site.language}>
+    <html lang={site.language} className={`${display.variable} ${mono.variable}`}>
       <head>
         <link rel="describedby" href="/llms.txt" type="text/plain" />
       </head>

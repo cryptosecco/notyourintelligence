@@ -19,6 +19,17 @@ export const site = {
     href: "https://t.me/Local_AI_Itlia",
     label: "Join Local AI Italia on Telegram",
   },
+  /** Words of the home's button and of the map splash. Interface only: not in the Markdown or llms.txt. */
+  join: {
+    cta: "Join local AI community",
+    title: "Join Local AI Italia",
+    hintPointer: "Point at the pin on Italy. Click it to open the Telegram group.",
+    hintTouch: "Tap the pin on Italy, then tap Join on Telegram.",
+    pinName: "Local AI Italia",
+    pinAction: "Join on Telegram",
+    fallback: "Or open",
+    close: "Close",
+  },
   elsewhere: [
     { href: "https://stocasticparrot.ai/en", label: "Stocastic Parrot" },
     { href: "https://x.com/ilseccoz", label: "Danilo on X" },

@@ -1,16 +1,49 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+
 import { ImageResponse } from "next/og"
 
+import { LINE_HEIGHT, PAUSE, mottoLines, mottoRatio } from "@/lib/motto"
 import { site } from "@/lib/site"
 
-/** Placeholder mark and social card. Restyle this file when the visual identity is ready. */
+/**
+ * The mark and the social card, in the page's style: solder-mask green, silkscreen white, gold.
+ * Fonts are the static TTF cuts of the page's fonts (assets/fonts, SIL OFL), read at build time.
+ */
 
 export const cardSize = { width: 1200, height: 630 }
 export const cardContentType = "image/png"
 export const cardAlt = `${site.motto} ${site.organization}.`
 
-export function iconResponse(size: number) {
-  const label = size < 64 ? "N" : "NYI"
-  const fontSize = size < 64 ? Math.round(size * 0.62) : Math.round(size * 0.28)
+const color = {
+  mask: "#0d4f2e",
+  maskDeep: "#012f1c",
+  ink: "#032113",
+  silk: "#f4f4eb",
+  silkDim: "#bed5c2",
+  gold: "#f0c45e",
+}
+
+type ImageFont = { name: string; data: Buffer; weight: 500 | 900; style: "normal" }
+
+let fontsLoading: Promise<ImageFont[]> | undefined
+
+function loadFonts() {
+  const dir = join(process.cwd(), "assets/fonts")
+  fontsLoading ??= Promise.all([
+    readFile(join(dir, "big-shoulders-display-900.ttf")),
+    readFile(join(dir, "martian-mono-500.ttf")),
+  ]).then(([display, mono]): ImageFont[] => [
+    { name: "Display", data: display, weight: 900, style: "normal" },
+    { name: "Mono", data: mono, weight: 500, style: "normal" },
+  ])
+  return fontsLoading
+}
+
+export async function iconResponse(size: number) {
+  const fonts = await loadFonts()
+  const small = size < 64
+  const border = Math.max(2, Math.round(size * 0.035))
 
   return new ImageResponse(
     (
@@ -21,20 +54,37 @@ export function iconResponse(size: number) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#111111",
-          color: "#ffffff",
-          fontSize,
-          fontWeight: 700,
+          background: color.mask,
         }}
       >
-        {label}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: small ? 0 : `${Math.round(size * 0.05)}px ${Math.round(size * 0.08)}px`,
+            border: small ? "none" : `${border}px solid ${color.gold}`,
+            color: color.gold,
+            fontFamily: "Display",
+            fontWeight: 900,
+            fontSize: Math.round(size * (small ? 0.72 : 0.36)),
+            lineHeight: 1,
+            letterSpacing: small ? -0.5 : 0,
+          }}
+        >
+          {site.shortName}
+        </div>
       </div>
     ),
-    { width: size, height: size },
+    { width: size, height: size, fonts },
   )
 }
 
-export function cardResponse() {
+export async function cardResponse() {
+  const fonts = await loadFonts()
+  const pad = 60
+  const blockWidth = Math.floor((cardSize.height - 2 * pad) / mottoRatio)
+
   return new ImageResponse(
     (
       <div
@@ -42,30 +92,87 @@ export function cardResponse() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           justifyContent: "space-between",
-          background: "#111111",
-          color: "#ffffff",
-          padding: "72px",
+          padding: pad,
+          background: color.mask,
+          color: color.silk,
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 4 }}>
-          LOCAL AI ITALIA
+        <div style={{ display: "flex", flexDirection: "column", width: blockWidth }}>
+          {mottoLines.map((line) => {
+            const fontSize = blockWidth / line.em
+            return (
+              <div
+                key={line.text}
+                style={{
+                  display: "flex",
+                  height: fontSize * LINE_HEIGHT,
+                  marginBottom: line.pause ? fontSize * PAUSE : 0,
+                  alignItems: "center",
+                  fontFamily: "Display",
+                  fontWeight: 900,
+                  fontSize,
+                  lineHeight: 1,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {line.text.toUpperCase()}
+              </div>
+            )
+          })}
         </div>
+
         <div
           style={{
             display: "flex",
-            fontSize: 64,
-            fontWeight: 700,
-            lineHeight: 1.15,
-            maxWidth: 1000,
+            flexDirection: "column",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            fontFamily: "Mono",
+            fontSize: 26,
+            color: color.silkDim,
           }}
         >
-          {site.motto}
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <div
+              style={{
+                display: "flex",
+                padding: "6px 12px 4px",
+                border: `3px solid ${color.gold}`,
+                color: color.gold,
+                fontFamily: "Display",
+                fontWeight: 900,
+                fontSize: 40,
+                lineHeight: 1,
+              }}
+            >
+              {site.shortName}
+            </div>
+            <div style={{ display: "flex", color: color.silk, letterSpacing: 2 }}>
+              {site.organization.toUpperCase()}
+            </div>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <div
+              style={{
+                display: "flex",
+                width: 30,
+                height: 30,
+                borderRadius: 15,
+                background: color.gold,
+                alignItems: "center",
+                justifyContent: "center",
+                boxShadow: `0 0 0 5px ${color.mask}, 0 0 0 8px ${color.gold}`,
+              }}
+            >
+              <div style={{ display: "flex", width: 9, height: 9, borderRadius: 5, background: color.ink }} />
+            </div>
+            <div style={{ display: "flex", marginLeft: 12 }}>notyourintelligence.dev</div>
+          </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28 }}>notyourintelligence.dev</div>
       </div>
     ),
-    { ...cardSize },
+    { ...cardSize, fonts },
   )
 }
