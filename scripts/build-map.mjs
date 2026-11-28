@@ -190,6 +190,8 @@ const ts = `/**
 export const worldMap = {
   /** viewBox width / height of assets/world-map.svg */
   aspect: ${(vb.w / vb.h).toFixed(4)},
+  /** viewBox of assets/world-map.svg, in the units of lib/projection.ts (Equal Earth, ${WIDTH} wide) */
+  viewBox: { x: ${vb.x}, y: ${vb.y}, width: ${vb.w}, height: ${vb.h} },
   italy: {
     /** pin position, in % of the map's width and height */
     x: ${pct((pin[0] - vb.x) / vb.w)},

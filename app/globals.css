@@ -86,48 +86,22 @@ a {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: 1fr;
   gap: clamp(1.5rem, 4vh, 3rem);
   padding: var(--gutter);
   padding-bottom: calc(var(--gutter) * 1.5);
   overflow-x: clip;
 }
 
+/* The top bar holds only the coordinates of the pin, so it shows only where they fit beside nothing else. */
 .bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.mark,
-.foot-mark {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.mark-tag {
-  display: inline-grid;
-  place-items: center;
-  min-width: 3.25rem;
-  padding: 0.3rem 0.5rem 0.2rem;
-  border: 2px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  display: none;
+  justify-content: flex-end;
 }
 
 .coords {
   margin: 0;
-  display: none;
+  display: flex;
   align-items: center;
   gap: 0.75rem;
   color: var(--silk-dim);
@@ -238,7 +212,11 @@ a {
 }
 
 @media (min-width: 40rem) {
-  .coords {
+  .poster {
+    grid-template-rows: auto 1fr;
+  }
+
+  .bar {
     display: flex;
   }
 
@@ -281,11 +259,6 @@ a {
 /* ---------- Footer ---------- */
 
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2.5rem;
   padding: 1.75rem var(--gutter) calc(1.75rem + env(safe-area-inset-bottom, 0px));
   background: var(--mask-deep);
   color: var(--silk-dim);
@@ -494,6 +467,13 @@ a {
   height: 0;
 }
 
+/* The pin in use comes to the front, so its label covers the pins around it. */
+.pin-wrap:hover,
+.pin-wrap:has(.pin:focus-visible),
+.pin-wrap[data-open] {
+  z-index: 2;
+}
+
 .pin {
   position: absolute;
   left: -24px;
@@ -525,21 +505,23 @@ a {
 }
 
 .splash[open] .pin-pad {
-  animation: pin-drop 0.7s var(--ease-out) 0.25s both;
+  animation: pin-drop 0.7s var(--ease-out) calc(0.25s + min(var(--i, 0), 12) * 0.05s) both;
 }
 
-.pin-pad::before,
-.pin-pad::after {
+/* Only the first community, Local AI Italia, pings: one call to action on the map. */
+.pin-wrap[data-lead] .pin-pad::before,
+.pin-wrap[data-lead] .pin-pad::after {
   content: "";
   position: absolute;
   inset: -4px;
   border-radius: 50%;
   border: 1.5px solid var(--gold);
   opacity: 0;
+  pointer-events: none; /* the rings grow past the pin: they must not catch a pointer meant for a pin nearby */
   animation: pin-ping 2.6s var(--ease-out) 1s infinite;
 }
 
-.pin-pad::after {
+.pin-wrap[data-lead] .pin-pad::after {
   animation-delay: 2.3s;
 }
 
@@ -570,7 +552,7 @@ a {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  translate: -50% 8px;
+  translate: calc(-50% + var(--dx, 0px)) 8px;
   transition:
     opacity 0.18s var(--ease-quart),
     translate 0.3s var(--ease-out),
@@ -584,7 +566,7 @@ a {
   bottom: -14px;
   width: 1.5px;
   height: 28px;
-  margin-left: -0.75px;
+  margin-left: calc(-0.75px - var(--dx, 0px));
   background: var(--silk);
 }
 
@@ -593,7 +575,7 @@ a {
   bottom: auto;
   padding-top: 14px;
   padding-bottom: 0;
-  translate: -50% -8px;
+  translate: calc(-50% + var(--dx, 0px)) -8px;
 }
 
 .pin-wrap[data-place="below"] .pin-label::after {
@@ -636,6 +618,52 @@ a {
   color: var(--silk-dim);
 }
 
+/*
+ * The flag closes the name row, on the label's right edge like the arrow below it.
+ * Its foot sits on the text's baseline and it is as tall as the LAI caps.
+ * When the label opens it unrolls from the hoist: green, then white, then red.
+ */
+.pin-flag {
+  flex: none;
+  display: flex;
+  margin-inline-start: auto;
+  padding-inline-start: 0.5rem;
+}
+
+.flag {
+  display: block;
+  width: 27px;
+  height: 18px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s var(--ease-out);
+}
+
+.pin:focus-visible .flag,
+.pin-wrap[data-open] .flag {
+  clip-path: inset(0);
+  transition-delay: 0.08s;
+}
+
+/* A country with no drawing yet: its ISO code, silkscreened in a box of the flag's size. */
+.flag-code {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--silk-dim);
+  color: var(--silk-dim);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.pin-city {
+  margin-top: -0.4rem;
+  color: var(--silk-dim);
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .pin-go {
   display: flex;
   align-items: center;
@@ -663,7 +691,7 @@ a {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  translate: -50% 0;
+  translate: calc(-50% + var(--dx, 0px)) 0;
   transition-delay: 0s;
 }
 
@@ -672,26 +700,75 @@ a {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    translate: -50% 0;
+    translate: calc(-50% + var(--dx, 0px)) 0;
     transition-delay: 0s;
   }
 
   .pin:hover .pin-go {
     background: var(--gold-hi);
   }
+
+  .pin:hover .flag {
+    clip-path: inset(0);
+    transition-delay: 0.08s;
+  }
+}
+
+/* Under the map: how to use it and the plain link on the left, the way onto the map on the right. */
+.splash-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 0.75rem var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
 }
 
 .splash-hint {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
+  gap: 0 2rem;
   margin: 0;
-  padding: 0.75rem var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
   color: var(--silk-dim);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem 0.6rem 1rem;
+  border: 1.5px solid var(--silk-dim);
+  border-radius: 2px;
+  color: var(--silk);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.submit svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.submit:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+@media (max-width: 48rem) {
+  .splash-foot {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hint-fallback a {
@@ -734,7 +811,7 @@ a {
     font-size: 1.75rem;
   }
 
-  .splash-hint {
+  .splash-foot {
     padding-top: 0;
     padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
   }
@@ -789,13 +866,13 @@ body > main#content:not(.hero) .cta {
     transform: none;
   }
 
-  .pin-pad::before {
+  .pin-wrap[data-lead] .pin-pad::before {
     animation: none !important;
     opacity: 0.6;
     transform: scale(2);
   }
 
-  .pin-pad::after {
+  .pin-wrap[data-lead] .pin-pad::after {
     animation: none !important;
   }
 }

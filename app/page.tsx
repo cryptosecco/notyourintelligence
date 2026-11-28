@@ -12,10 +12,6 @@ export default function HomePage() {
     <>
       <div className="poster">
         <header className="bar">
-          <p className="mark">
-            <span className="mark-tag">{site.shortName}</span>
-            <span>{site.organization}</span>
-          </p>
           <p className="coords" aria-hidden="true">
             <span className="fiducial" />
             {coordinates}
@@ -40,27 +36,20 @@ export default function HomePage() {
           </div>
 
           <div className="aside">
-            <p className="summary">{site.summary}</p>
+            <p className="summary">{site.lede}</p>
             <JoinSplash />
           </div>
         </main>
       </div>
 
       <footer className="foot">
-        <p className="foot-mark">
-          <span className="mark-tag">{site.shortName}</span>
-          <span>{site.organization}</span>
-        </p>
-        <nav aria-label="Elsewhere">
+        <nav aria-label="Credits">
           <ul>
-            {site.elsewhere.map((link) => (
+            {site.credits.map((link) => (
               <li key={link.href}>
                 <a href={link.href}>{link.label}</a>
               </li>
             ))}
-            <li>
-              <a href="/index.md">Markdown version of this page</a>
-            </li>
           </ul>
         </nav>
       </footer>

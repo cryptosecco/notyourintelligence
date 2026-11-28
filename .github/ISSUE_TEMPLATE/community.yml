@@ -1,0 +1,57 @@
+name: Submit your local AI community
+description: Ask to put your community on the map at notyourintelligence.dev.
+title: "Community: "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run AI on your own hardware with other people? Put your community on the map.
+
+        Fill in the fields below. Every submission is reviewed by hand and stays open until it is approved. Once approved, your community is added to `data/communities.json` and gets its own pin on the map, with a link to where people join.
+  - type: input
+    id: name
+    attributes:
+      label: Community name
+      description: As you write it. A short tag is welcome too, like "LAI" for Local AI Italia.
+      placeholder: Local AI Italia (LAI)
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City
+      description: Where the pin goes. For a nationwide community, write "nationwide".
+      placeholder: Milan
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: Italy
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Where people join. A Telegram group, a Discord server or your website.
+      placeholder: https://t.me/your_group
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One line about your community. Optional.
+      placeholder: Meetups and help for running open models at home.
+    validations:
+      required: false
+  - type: checkboxes
+    id: local-ai
+    attributes:
+      label: Local AI
+      options:
+        - label: This is a community about running AI locally, on hardware you own.
+          required: true

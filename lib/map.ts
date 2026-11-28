@@ -6,6 +6,8 @@
 export const worldMap = {
   /** viewBox width / height of assets/world-map.svg */
   aspect: 2.2438,
+  /** viewBox of assets/world-map.svg, in the units of lib/projection.ts (Equal Earth, 1000 wide) */
+  viewBox: { x: 3, y: -248, width: 994, height: 443 },
   italy: {
     /** pin position, in % of the map's width and height */
     x: 52.98,
