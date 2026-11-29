@@ -167,12 +167,6 @@ export function JoinSplash() {
           <p className="splash-hint">
             <span className="hint-pointer">{site.join.hintPointer}</span>
             <span className="hint-touch">{site.join.hintTouch}</span>
-            <span className="hint-fallback">
-              {site.join.fallback}{" "}
-              <a href={telegram} target="_blank" rel="noopener noreferrer">
-                Telegram
-              </a>
-            </span>
           </p>
           <a
             className="submit"

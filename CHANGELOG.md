@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 — 2026-11-29
+
+- Tolto «Or open Telegram» sotto la mappa.
+
 ## 1.0.5 — 2026-11-29
 
 - La riga della home non dice più «Italian».

@@ -772,20 +772,6 @@ html:has(.screen) body {
   }
 }
 
-.hint-fallback a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  color: var(--silk);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
-}
-
-.hint-fallback a:hover {
-  color: var(--gold);
-}
-
 .hint-touch {
   display: none;
 }

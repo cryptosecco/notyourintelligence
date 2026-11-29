@@ -69,7 +69,6 @@ export const site = {
       web: "Visit website",
     },
     submit: "Submit your local AI community",
-    fallback: "Or open",
     close: "Close",
   },
   credits: [{ href: "https://agentisallyouneed.dev", label: "agentisallyouneed.dev" }],
