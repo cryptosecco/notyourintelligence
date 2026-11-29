@@ -39,7 +39,7 @@ export const site = {
   },
   /** Words of the home's button and of the map splash. Interface only: not in the Markdown or llms.txt. */
   join: {
-    cta: "Join local AI community",
+    cta: "Join the movement",
     title: "Join Local AI Italia",
     hintPointer: "Point at the pin on Italy. Click it to open the Telegram group.",
     hintTouch: "Tap the pin on Italy, then tap Join on Telegram.",
