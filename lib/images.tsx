@@ -154,21 +154,22 @@ export async function cardResponse() {
           >
             {site.organization.toUpperCase()}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 10 }}>
-            <div style={{ display: "flex", fontSize: 18, letterSpacing: 2 }}>{site.about.title.toUpperCase()}</div>
-            {site.about.entries.map((entry) => (
-              <div
-                key={entry.href}
-                style={{
-                  display: "flex",
-                  color: color.gold,
-                  fontFamily: "Display",
-                  fontWeight: 900,
-                  fontSize: 40,
-                  lineHeight: 1,
-                }}
-              >
-                {entry.label.toUpperCase()}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 18 }}>
+            {site.about.people.map((person) => (
+              <div key={person.name} style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    color: color.gold,
+                    fontFamily: "Display",
+                    fontWeight: 900,
+                    fontSize: 40,
+                    lineHeight: 1,
+                  }}
+                >
+                  {person.name.toUpperCase()}
+                </div>
+                <div style={{ display: "flex", fontSize: 18 }}>{person.site.label}</div>
               </div>
             ))}
           </div>

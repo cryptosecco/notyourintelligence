@@ -33,10 +33,15 @@ ${site.motto}
 }
 
 export function aboutMarkdown(): string {
-  const entries = site.about.entries.map((entry) => `## ${entry.label}\n\n${entry.line}\n\n- [${entry.label}](${entry.href})`).join("\n\n")
+  const people = site.about.people
+    .map(
+      (person) =>
+        `## ${person.name}\n\n- [${person.site.label}](${person.site.href})\n- [${person.x.label}](${person.x.href})`,
+    )
+    .join("\n\n")
   return `# ${site.about.title}
 
-${entries}
+${people}
 
 - [${site.manifesto.back}](${site.url}/)
 `

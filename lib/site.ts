@@ -30,18 +30,26 @@ export const site = {
     href: "/about",
     markdown: "/about.md",
     label: "About",
-    title: "Powered by",
-    description: "Powered by Stocastic Parrot and Domslab.",
-    entries: [
+    title: "About",
+    description: "Danilo, Stocastic Parrot. Domenico, Domslab.",
+    people: [
       {
-        href: "https://stocasticparrot.ai/en",
-        label: "Stocastic Parrot",
-        line: "stocasticparrot.ai",
+        name: "Danilo",
+        site: {
+          href: "https://stocasticparrot.ai/en",
+          label: "Stocastic Parrot",
+          line: "stocasticparrot.ai",
+        },
+        x: { href: "https://x.com/ilseccoz", label: "Danilo on X" },
       },
       {
-        href: "https://domslab.domenicogagliardi.com",
-        label: "Domslab",
-        line: "domslab.domenicogagliardi.com",
+        name: "Domenico",
+        site: {
+          href: "https://domslab.domenicogagliardi.com",
+          label: "Domslab",
+          line: "domslab.domenicogagliardi.com",
+        },
+        x: { href: "https://x.com/dom_gag_96", label: "Domenico on X" },
       },
     ],
   },
