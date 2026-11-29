@@ -14,17 +14,8 @@ const submitHref = `${site.repo}/issues/new?template=community.yml`
 const mapSrc: string = worldMapAsset.src
 const lead = communities[0]
 
-/** Where a label sits: below the pin when there's no room above, and shifted sideways to stay on screen. */
 type Place = { below: boolean; dx: number }
 
-/**
- * The home's button and the map splash.
- * Server HTML: the button is a plain link to the Telegram group, so it works without JavaScript.
- * In the browser: the same link opens a full-screen <dialog> with the world map and one pin per community
- * (data/communities.json), Local AI Italia first.
- * Pin: hover or keyboard focus shows the label (with the country's flag), click opens the link in a new tab.
- * On touch there is no hover, so the first tap shows the label with a clear link and the second one opens it.
- */
 export function JoinSplash() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const ctaRef = useRef<HTMLAnchorElement>(null)
@@ -38,12 +29,7 @@ export function JoinSplash() {
   const [enhanced, setEnhanced] = useState(false)
   const [revealed, setRevealed] = useState<string | null>(null)
   const [places, setPlaces] = useState<Record<string, Place>>({})
-
   useEffect(() => setEnhanced(true), [])
-
-  // The label goes above the pin; near the top of the map (Italy on short, wide screens) it goes below.
-  // Near a side it slides inwards, the leader line still on the pin.
-  // Layout offsets, not client rects: the map's opening zoom must not change the answer.
   useEffect(() => {
     const stage = stageRef.current
     if (!stage || typeof ResizeObserver === "undefined") return
@@ -73,7 +59,6 @@ export function JoinSplash() {
     observer.observe(stage)
     return () => observer.disconnect()
   }, [])
-
   useEffect(() => {
     if (!revealed) return
     const hide = (event: globalThis.PointerEvent) => {
@@ -82,7 +67,6 @@ export function JoinSplash() {
     document.addEventListener("pointerdown", hide)
     return () => document.removeEventListener("pointerdown", hide)
   }, [revealed])
-
   function preloadMap() {
     if (preloaded.current) return
     preloaded.current = true
@@ -90,7 +74,6 @@ export function JoinSplash() {
     image.decoding = "async"
     image.src = mapSrc
   }
-
   function openSplash(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const dialog = dialogRef.current
@@ -100,16 +83,13 @@ export function JoinSplash() {
     dialog.showModal()
     pinRefs.current.get(lead.id)?.focus({ preventScroll: true })
   }
-
   function onSplashClose() {
     setRevealed(null)
     ctaRef.current?.focus({ preventScroll: true })
   }
-
   function onPinPointerDown(event: PointerEvent<HTMLAnchorElement>) {
     lastPointer.current = event.pointerType
   }
-
   function onPinClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
     const touch = lastPointer.current === "touch" || lastPointer.current === "pen"
     lastPointer.current = ""
@@ -118,13 +98,11 @@ export function JoinSplash() {
       setRevealed(id)
     }
   }
-
   const mapStyle = {
     "--ar": worldMap.aspect,
     "--ix": lead.x / 100,
     "--iy": lead.y / 100,
   } as CSSProperties
-
   return (
     <>
       <a
@@ -141,7 +119,6 @@ export function JoinSplash() {
         <span>{site.join.cta}</span>
         <PinIcon />
       </a>
-
       <dialog ref={dialogRef} className="splash" aria-labelledby="splash-title" onClose={onSplashClose}>
         <div className="splash-bar">
           <div className="splash-lead">
@@ -160,7 +137,6 @@ export function JoinSplash() {
             <CloseIcon />
           </button>
         </div>
-
         <div ref={stageRef} className="stage">
           <div ref={mapRef} className="map" style={mapStyle}>
             <img
@@ -188,7 +164,6 @@ export function JoinSplash() {
             ))}
           </div>
         </div>
-
         <div className="splash-foot">
           <p className="splash-hint">
             <span className="hint-pointer">{site.join.hintPointer}</span>
@@ -242,7 +217,6 @@ function MapPin({ pin, index, place, open, wrapRef, pinRef, boxRef, onPointerDow
   } as CSSProperties
   const name = [pin.short, pin.name].filter(Boolean).join(" · ")
   const where = pin.city ? `, ${pin.city}` : ""
-
   return (
     <div
       ref={wrapRef}

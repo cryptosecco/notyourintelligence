@@ -1,9 +1,5 @@
 import { worldMap } from "@/lib/map"
 
-/*
- * Equal Earth (Šavrič, Patterson, Jenny 2018), central meridian 0: the projection of assets/world-map.svg.
- * Same constants and scale as scripts/build-map.mjs, which draws the map. Change both or neither.
- */
 const A1 = 1.340264
 const A2 = -0.081106
 const A3 = 0.000893
@@ -23,7 +19,6 @@ function project(lon: number, lat: number): [number, number] {
   return [WIDTH / 2 + x * SCALE, -y * SCALE]
 }
 
-/** A point's place on the map image, in % of its width and height. */
 export function mapPercent(lon: number, lat: number) {
   const [x, y] = project(lon, lat)
   const { viewBox } = worldMap
@@ -31,9 +26,6 @@ export function mapPercent(lon: number, lat: number) {
   return { x: round(((x - viewBox.x) / viewBox.width) * 100), y: round(((y - viewBox.y) / viewBox.height) * 100) }
 }
 
-// The generated Italy pin and this projection must agree, or every pin is off. Not to the last digit:
-// the generated pin is the centroid on the projected plane, its lat/lon the centroid on the sphere,
-// and the two sit under half a pixel apart. A wrong constant moves the point much more than 0.1%.
 const check = mapPercent(worldMap.italy.lon, worldMap.italy.lat)
 if (Math.abs(check.x - worldMap.italy.x) > 0.1 || Math.abs(check.y - worldMap.italy.y) > 0.1) {
   throw new Error(

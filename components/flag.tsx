@@ -1,12 +1,5 @@
 import type { ReactNode } from "react"
 
-/**
- * Country flags for the map's labels, drawn as SVG in a 3:2 box (Italy's own proportions).
- * SVG, not emoji: Windows has no flag emoji and shows two letters instead.
- * Simple flags only: stripes, Nordic crosses and a few others. Any other country shows its ISO code
- * in a small box. To add one, add its drawing to FLAGS. Colours are the official ones where they exist.
- */
-
 type Stripes = { stripes: "v" | "h"; colors: string[]; weights?: number[] }
 type Cross = { cross: string; field: string; inner?: string }
 type Drawing = Stripes | Cross | { draw: () => ReactNode }
@@ -56,7 +49,6 @@ function drawStripes({ stripes, colors, weights }: Stripes) {
   const total = w.reduce((a, b) => a + b, 0)
   const length = stripes === "v" ? 3 : 2
   let at = 0
-  // Each band runs a hair into the next, which paints over it: no seam at any zoom.
   return colors.map((color, i) => {
     const size = (w[i] / total) * length
     const start = at
@@ -71,7 +63,6 @@ function drawStripes({ stripes, colors, weights }: Stripes) {
 }
 
 function drawCross({ field, cross, inner }: Cross) {
-  // Nordic cross: the upright sits towards the hoist.
   return (
     <>
       <rect width="3" height="2" fill={field} />

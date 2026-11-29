@@ -2,33 +2,20 @@ import data from "@/data/communities.json"
 import { mapPercent } from "@/lib/projection"
 import { site } from "@/lib/site"
 
-/**
- * The communities on the map, from data/communities.json. One pin each, in file order.
- * The first is Local AI Italia: the splash opens on its pin and narrow screens centre on it.
- * The build stops here if an entry is malformed, so a hand edit can't ship a broken map.
- */
 export type Community = {
-  /** Full name, as the community writes it. */
   name: string
-  /** Short tag shown in gold before the name, on that community's map label only. Optional. */
   short?: string
-  /** City of the pin. Leave it out for a nationwide community. */
   city?: string
-  /** ISO 3166-1 alpha-2 country code, upper case: picks the flag. */
   country: string
-  /** Where the pin goes, in degrees. */
   lat: number
   lon: number
-  /** Where people join: Telegram, Discord or the community's site. https only. */
   link: string
 }
 
 export type Pin = Community & {
   id: string
-  /** Position on the map image, in % of its width and height. */
   x: number
   y: number
-  /** Words of the label's button, from the kind of link. */
   action: string
 }
 

@@ -1,6 +1,5 @@
 import { site } from "@/lib/site"
 
-/** Shared footer. `page` is the one in-site link (Manifesto on the home, Home on the manifesto). */
 export function SiteFooter({ page }: { page: { href: string; label: string } }) {
   return (
     <footer className="foot">

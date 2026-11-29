@@ -18,7 +18,6 @@ export default function HomePage() {
             {coordinates}
           </p>
         </header>
-
         <main id="content" className="hero">
           <div className="motto-box">
             <h1
@@ -35,14 +34,12 @@ export default function HomePage() {
               ))}
             </h1>
           </div>
-
           <div className="aside">
             <p className="summary">{site.lede}</p>
             <JoinSplash />
           </div>
         </main>
       </div>
-
       <SiteFooter page={{ href: site.manifesto.href, label: site.manifesto.label }} />
     </div>
   )

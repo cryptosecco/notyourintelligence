@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-11-29
+
+- Lo splash dice «Join the movement» e due frasi del manifesto.
+- Commenti tolti dal codice pubblicato.
+
 ## 1.0.1 — 2026-11-29
 
 - Il bottone della home dice «Join your Local AI community».

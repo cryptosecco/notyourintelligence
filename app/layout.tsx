@@ -59,7 +59,6 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const structuredData = JSON.stringify(jsonLd()).replace(/</g, "\\u003c")
-
   return (
     <html lang={site.language} className={`${display.variable} ${mono.variable}`}>
       <head>

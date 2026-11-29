@@ -6,11 +6,6 @@ import { ImageResponse } from "next/og"
 import { LINE_HEIGHT, PAUSE, mottoLines, mottoRatio } from "@/lib/motto"
 import { site } from "@/lib/site"
 
-/**
- * The mark and the social card, in the page's style: solder-mask green, silkscreen white, gold.
- * Fonts are the static TTF cuts of the page's fonts (assets/fonts, SIL OFL), read at build time.
- */
-
 export const cardSize = { width: 1200, height: 630 }
 export const cardContentType = "image/png"
 export const cardAlt = `${site.motto} ${site.organization}.`
@@ -40,13 +35,11 @@ function loadFonts() {
   return fontsLoading
 }
 
-/** The page's fiducial: a gold ring, a gold pad, a dark via. No letters. */
 export function iconResponse(size: number) {
   const outer = Math.round(size * 0.62)
   const ring = Math.max(1, Math.round(size * 0.035))
   const pad = Math.round(outer * 0.56)
   const via = Math.max(2, Math.round(pad * 0.34))
-
   return new ImageResponse(
     (
       <div
@@ -101,7 +94,6 @@ export async function cardResponse() {
   const fonts = await loadFonts()
   const pad = 60
   const blockWidth = Math.floor((cardSize.height - 2 * pad) / mottoRatio)
-
   return new ImageResponse(
     (
       <div
@@ -138,7 +130,6 @@ export async function cardResponse() {
             )
           })}
         </div>
-
         <div
           style={{
             display: "flex",
@@ -163,7 +154,6 @@ export async function cardResponse() {
           >
             {site.organization.toUpperCase()}
           </div>
-
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div
               style={{

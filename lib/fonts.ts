@@ -1,10 +1,5 @@
 import localFont from "next/font/local"
 
-/**
- * Self-hosted from Google Fonts, latin subset, SIL Open Font License (assets/fonts/OFL-*.txt).
- * Big Shoulders at opsz 72 / wght 900 is the Display cut: condensed, industrial, made for big sizes.
- * Martian Mono carries the small technical labels, like silkscreen on a circuit board.
- */
 export const display = localFont({
   src: "../assets/fonts/big-shoulders-display-900-latin.woff2",
   weight: "900",

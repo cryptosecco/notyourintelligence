@@ -1,22 +1,14 @@
-/*
- * Not Your Intelligence: the page as a circuit board.
- * Solder-mask green for the surface, silkscreen white for the words, ENIG gold for what you touch.
- * Every text pair is above WCAG AA: silk on mask 8.7:1, silk-dim on mask 6.2:1,
- * gold on mask 5.9:1, ink on gold 10.4:1, silk on mask-deep 13.3:1.
- */
-
 :root {
   color-scheme: dark;
-  --mask: oklch(0.38 0.085 156); /* #0d4f2e */
-  --mask-deep: oklch(0.27 0.06 160); /* #012f1c */
-  --ink: oklch(0.22 0.045 160); /* #032113 */
-  --copper: oklch(0.47 0.1 150); /* #296a3b */
-  --copper-edge: oklch(0.6 0.11 148); /* #4e925a */
-  --silk: oklch(0.965 0.012 110); /* #f4f4eb */
-  --silk-dim: oklch(0.85 0.035 150); /* #bed5c2 */
-  --gold: oklch(0.84 0.13 86); /* #f0c45e */
-  --gold-hi: oklch(0.9 0.12 95); /* #f7dd7d */
-
+  --mask: oklch(0.38 0.085 156);
+  --mask-deep: oklch(0.27 0.06 160);
+  --ink: oklch(0.22 0.045 160);
+  --copper: oklch(0.47 0.1 150);
+  --copper-edge: oklch(0.6 0.11 148);
+  --silk: oklch(0.965 0.012 110);
+  --silk-dim: oklch(0.85 0.035 150);
+  --gold: oklch(0.84 0.13 86);
+  --gold-hi: oklch(0.9 0.12 95);
   --gutter: clamp(1rem, 3.4vw, 3rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -79,8 +71,6 @@ a {
   transform: none;
 }
 
-/* ---------- One window: the page is the real viewport and the document does not scroll ---------- */
-
 .screen {
   height: 100svh;
   height: 100dvh;
@@ -97,8 +87,6 @@ html:has(.screen) body {
   overflow: clip;
 }
 
-/* ---------- Poster: the first screen ---------- */
-
 .poster {
   position: relative;
   min-height: 0;
@@ -109,7 +97,6 @@ html:has(.screen) body {
   overflow: clip;
 }
 
-/* The top bar holds only the coordinates of the pin. It stays in the grid so the hero remains the second row. */
 .bar {
   display: flex;
   justify-content: flex-end;
@@ -127,7 +114,6 @@ html:has(.screen) body {
   white-space: pre;
 }
 
-/* A fiducial: the round alignment mark printed on circuit boards. */
 .fiducial {
   width: 1.25rem;
   height: 1.25rem;
@@ -152,11 +138,6 @@ html:has(.screen) body {
   align-items: flex-start;
 }
 
-/*
- * Each line gets font-size = block width / its width in em, so all four run edge to edge.
- * The block takes the full width of its box, or less when the free height is the limit
- * (--k = height per width). The 2px keeps the line boxes inside the box.
- */
 .motto {
   --bw: min(100cqw, (100cqh - 2px) / var(--k));
   width: var(--bw);
@@ -171,7 +152,7 @@ html:has(.screen) body {
 
 .motto .line {
   display: block;
-  margin-inline-start: -0.04em; /* the glyphs' side bearing: the ink lines up with the gutter */
+  margin-inline-start: -0.04em;
   white-space: nowrap;
   font-size: calc(var(--bw) / var(--em));
   line-height: var(--lh);
@@ -243,7 +224,6 @@ html:has(.screen) body {
   .coords {
     display: flex;
   }
-
   .cta {
     width: auto;
     min-width: min(100%, 20rem);
@@ -257,28 +237,22 @@ html:has(.screen) body {
     align-items: end;
     column-gap: clamp(2rem, 4vw, 4rem);
   }
-
   .motto-box {
     align-self: stretch;
     align-items: flex-end;
     height: 100%;
   }
-
   .motto {
     --bw: min(100cqw, (100cqh - 2px) / var(--k));
   }
-
   .aside {
     padding-bottom: 0.25rem;
   }
-
   .cta {
     width: 100%;
     min-width: 0;
   }
 }
-
-/* ---------- Footer ---------- */
 
 .foot {
   padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
@@ -312,8 +286,6 @@ html:has(.screen) body {
   color: var(--gold);
   text-decoration-color: currentColor;
 }
-
-/* ---------- Splash: the map ---------- */
 
 .splash {
   position: fixed;
@@ -427,7 +399,6 @@ html:has(.screen) body {
     padding: 0;
     justify-content: center;
   }
-
   .close-text {
     position: absolute;
     width: 1px;
@@ -451,14 +422,10 @@ html:has(.screen) body {
   position: relative;
   min-height: 0;
   overflow: hidden;
-  overflow: clip; /* not a scroll container: a tap or a focus can't slide the map sideways */
+  overflow: clip;
   container: stage / size;
 }
 
-/*
- * Wide screens: the whole map, contained. Narrow and tall screens: bigger than the screen,
- * centred on Italy, so the pin isn't a speck. --ix is Italy's x as a fraction of the map.
- */
 .map {
   --mw: min(100cqw, 100cqh * var(--ar));
   --fx: 0.5;
@@ -508,7 +475,6 @@ html:has(.screen) body {
   height: 0;
 }
 
-/* The pin in use comes to the front, so its label covers the pins around it. */
 .pin-wrap:hover,
 .pin-wrap:has(.pin:focus-visible),
 .pin-wrap[data-open] {
@@ -533,7 +499,6 @@ html:has(.screen) body {
   outline-offset: 0;
 }
 
-/* The pad: gold ring, dark via in the middle, and two rings pinging out of it. */
 .pin-pad {
   position: relative;
   width: 18px;
@@ -549,7 +514,6 @@ html:has(.screen) body {
   animation: pin-drop 0.7s var(--ease-out) calc(0.25s + min(var(--i, 0), 12) * 0.05s) both;
 }
 
-/* Only the first community, Local AI Italia, pings: one call to action on the map. */
 .pin-wrap[data-lead] .pin-pad::before,
 .pin-wrap[data-lead] .pin-pad::after {
   content: "";
@@ -558,7 +522,7 @@ html:has(.screen) body {
   border-radius: 50%;
   border: 1.5px solid var(--gold);
   opacity: 0;
-  pointer-events: none; /* the rings grow past the pin: they must not catch a pointer meant for a pin nearby */
+  pointer-events: none;
   animation: pin-ping 2.6s var(--ease-out) 1s infinite;
 }
 
@@ -584,7 +548,6 @@ html:has(.screen) body {
   }
 }
 
-/* Label: silkscreen box above the pin, joined to it by a leader line. */
 .pin-label {
   position: absolute;
   bottom: 100%;
@@ -659,11 +622,6 @@ html:has(.screen) body {
   color: var(--silk-dim);
 }
 
-/*
- * The flag closes the name row, on the label's right edge like the arrow below it.
- * Its foot sits on the text's baseline and it is as tall as the tag's caps.
- * When the label opens it unrolls from the hoist: green, then white, then red.
- */
 .pin-flag {
   flex: none;
   display: flex;
@@ -685,7 +643,6 @@ html:has(.screen) body {
   transition-delay: 0.08s;
 }
 
-/* A country with no drawing yet: its ISO code, silkscreened in a box of the flag's size. */
 .flag-code {
   display: grid;
   place-items: center;
@@ -744,18 +701,15 @@ html:has(.screen) body {
     translate: calc(-50% + var(--dx, 0px)) 0;
     transition-delay: 0s;
   }
-
   .pin:hover .pin-go {
     background: var(--gold-hi);
   }
-
   .pin:hover .flag {
     clip-path: inset(0);
     transition-delay: 0.08s;
   }
 }
 
-/* Under the map: how to use it and the plain link on the left, the way onto the map on the right. */
 .splash-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -813,7 +767,6 @@ html:has(.screen) body {
   .splash-foot {
     grid-template-columns: minmax(0, 1fr);
   }
-
   .submit {
     width: 100%;
   }
@@ -842,39 +795,31 @@ html:has(.screen) body {
   .kbd {
     display: none;
   }
-
   .hint-touch {
     display: inline;
   }
 }
 
-/* Short screens (a phone on its side): a slimmer frame, more room for the map. */
 @media (max-height: 30rem) {
   .splash-bar {
     padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
     padding-bottom: 0.25rem;
   }
-
   .splash-title {
     font-size: 1.75rem;
   }
-
   .splash-line {
     display: none;
   }
-
   .splash-foot {
     padding-top: 0;
     padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
   }
-
   .hint-pointer,
   .hint-touch {
     display: none;
   }
 }
-
-/* ---------- Manifesto: one screen, same board ---------- */
 
 .sheet {
   min-width: 0;
@@ -911,8 +856,6 @@ html:has(.screen) body {
   font-weight: 600;
 }
 
-/* ---------- Other pages (404) ---------- */
-
 body > main#content:not(.hero) {
   min-height: 100svh;
   display: grid;
@@ -939,8 +882,6 @@ body > main#content:not(.hero) .cta {
   width: auto;
 }
 
-/* ---------- Less motion ---------- */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -950,17 +891,14 @@ body > main#content:not(.hero) .cta {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-
   .splash[open] .map {
     transform: none;
   }
-
   .pin-wrap[data-lead] .pin-pad::before {
     animation: none !important;
     opacity: 0.6;
     transform: scale(2);
   }
-
   .pin-wrap[data-lead] .pin-pad::after {
     animation: none !important;
   }

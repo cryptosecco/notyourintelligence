@@ -4,7 +4,6 @@ export function pageMarkdown(): string {
   const elsewhere = site.elsewhere
     .map((link) => `- [${link.label}](${link.href})`)
     .join("\n")
-
   return `# ${site.name}
 
 ${site.motto}
@@ -22,7 +21,6 @@ ${elsewhere}
 
 export function manifestoMarkdown(): string {
   const paragraphs = site.manifesto.paragraphs.join("\n\n")
-
   return `# ${site.manifesto.title}
 
 ${paragraphs}
@@ -37,7 +35,6 @@ export function llmsTxt(): string {
   const elsewhere = site.elsewhere
     .map((link) => `- [${link.label}](${link.href})`)
     .join("\n")
-
   return `# ${site.name}
 
 > ${site.description}
