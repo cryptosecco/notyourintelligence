@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5 — 2026-11-29
+
+- La riga della home non dice più «Italian».
+- Il suggerimento della mappa non dice più «Italy». Il link del gruppo resta lo stesso.
+
 ## 1.0.4 — 2026-11-29
 
 - About: Danilo e Domenico, con i siti e il logo di X. Niente «Powered by».
