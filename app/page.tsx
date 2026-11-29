@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react"
 
 import { JoinSplash } from "@/components/join-splash"
+import { SiteFooter } from "@/components/site-footer"
 import { worldMap } from "@/lib/map"
 import { LINE_HEIGHT, PAUSE, mottoLines, mottoRatio } from "@/lib/motto"
 import { site } from "@/lib/site"
@@ -42,17 +43,7 @@ export default function HomePage() {
         </main>
       </div>
 
-      <footer className="foot">
-        <nav aria-label="Credits">
-          <ul>
-            {site.credits.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </footer>
+      <SiteFooter page={{ href: site.manifesto.href, label: site.manifesto.label }} />
     </div>
   )
 }

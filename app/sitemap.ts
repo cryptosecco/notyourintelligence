@@ -13,10 +13,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${site.url}${site.manifesto.href}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${site.url}/index.md`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: `${site.url}${site.manifesto.markdown}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${site.url}/llms.txt`,

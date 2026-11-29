@@ -12,10 +12,24 @@ ${site.motto}
 ${site.summary}
 
 - [${site.telegram.label}](${site.telegram.href})
+- [${site.manifesto.label}](${site.url}${site.manifesto.href})
 
 ## Elsewhere
 
 ${elsewhere}
+`
+}
+
+export function manifestoMarkdown(): string {
+  const paragraphs = site.manifesto.paragraphs.join("\n\n")
+
+  return `# ${site.manifesto.title}
+
+${paragraphs}
+
+${site.motto}
+
+- [${site.manifesto.back}](${site.url}/)
 `
 }
 
@@ -28,12 +42,13 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-${site.organization} is the Italian community for people who run AI locally, on their own hardware. This site is one page, in English. The words are in the HTML and do not depend on JavaScript.
+${site.organization} is the Italian community for people who run AI locally, on their own hardware. This site is in English. The words are in the HTML and do not depend on JavaScript.
 
-## Page
+## Pages
 
 - [${site.name}](${site.url}/index.md): home page, in Markdown
-- [Full text](${site.url}/llms-full.txt): the same page in one file
+- [${site.manifesto.label}](${site.url}${site.manifesto.markdown}): ${site.manifesto.description}
+- [Full text](${site.url}/llms-full.txt): both pages in one file
 
 ## Community
 
@@ -46,7 +61,7 @@ ${elsewhere}
 }
 
 export function llmsFull(): string {
-  return `${llmsTxt()}---\n\n${pageMarkdown()}`
+  return `${llmsTxt()}---\n\n${pageMarkdown()}\n\n---\n\n${manifestoMarkdown()}`
 }
 
 export function jsonLd() {

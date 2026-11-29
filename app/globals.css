@@ -79,17 +79,21 @@ a {
   transform: none;
 }
 
-/* ---------- One window: motto, line, button, coordinates, footer ---------- */
+/* ---------- One window: the page is the real viewport and the document does not scroll ---------- */
 
 .screen {
   height: 100svh;
+  height: 100dvh;
+  max-height: 100dvh;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
+  overflow: clip;
 }
 
 html:has(.screen),
 html:has(.screen) body {
-  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
   overflow: clip;
 }
 
@@ -294,6 +298,7 @@ html:has(.screen) body {
 .foot a {
   display: inline-flex;
   align-items: center;
+  min-width: 48px;
   min-height: 48px;
   color: var(--silk);
   text-decoration: underline;
@@ -848,6 +853,43 @@ html:has(.screen) body {
   .hint-touch {
     display: none;
   }
+}
+
+/* ---------- Manifesto: one screen, same board ---------- */
+
+.sheet {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-content: safe center;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+  padding: clamp(0.75rem, 2.2vh, 2.5rem) var(--gutter);
+}
+
+.sheet h1 {
+  margin: 0;
+  color: var(--silk);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.sheet p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--silk-dim);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.sheet-last {
+  color: var(--silk);
+  font-weight: 600;
 }
 
 /* ---------- Other pages (404) ---------- */

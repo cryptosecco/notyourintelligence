@@ -18,6 +18,21 @@ export const site = {
   locale: "en_US",
   language: "en",
   updated: "2026-11-29",
+  /** One screen on local AI. The home links here once, with the label below. */
+  manifesto: {
+    href: "/manifesto",
+    markdown: "/manifesto.md",
+    label: "Manifesto",
+    back: "Home",
+    title: "Not your compute",
+    description:
+      "The model runs on hardware you own. A rented API is a landlord. Weights you cannot turn off are not yours.",
+    paragraphs: [
+      "The model runs on hardware you own.",
+      "A rented API is a landlord. They keep the log and the off switch.",
+      "Weights you cannot turn off are not yours.",
+    ],
+  },
   telegram: {
     href: "https://t.me/Local_AI_Itlia",
     label: "Join Local AI Italia on Telegram",
@@ -38,10 +53,11 @@ export const site = {
     fallback: "Or open",
     close: "Close",
   },
-  /** The home's footer: only these two. */
+  /** Footer credits on the home and the manifesto. The page link is not a credit. */
   credits: [
     { href: "https://stocasticparrot.ai/en", label: "Powered by StocasticParrot.ai" },
     { href: "https://domslab.domenicogagliardi.com", label: "Domslab" },
+    { href: "https://agentisallyouneed.dev", label: "agentisallyouneed.dev" },
   ],
   /** Links in the Markdown page and llms.txt. */
   elsewhere: [
