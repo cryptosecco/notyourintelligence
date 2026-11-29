@@ -30,18 +30,18 @@ export const site = {
     href: "/about",
     markdown: "/about.md",
     label: "About",
-    title: "About",
-    description: "This site is powered by Stocastic Parrot. Domslab is Doms' lab for AI products.",
+    title: "Powered by",
+    description: "Powered by Stocastic Parrot and Domslab.",
     entries: [
       {
         href: "https://stocasticparrot.ai/en",
         label: "Stocastic Parrot",
-        line: "This site is powered by Stocastic Parrot.",
+        line: "stocasticparrot.ai",
       },
       {
         href: "https://domslab.domenicogagliardi.com",
         label: "Domslab",
-        line: "Doms builds AI products in his own lab.",
+        line: "domslab.domenicogagliardi.com",
       },
     ],
   },
