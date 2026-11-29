@@ -35,8 +35,11 @@ function loadFonts() {
   return fontsLoading
 }
 
-export async function iconResponse(size: number) {
-  const fonts = await loadFonts()
+export function iconResponse(size: number) {
+  const outer = Math.round(size * 0.62)
+  const ring = Math.max(1, Math.round(size * 0.035))
+  const pad = Math.round(outer * 0.56)
+  const via = Math.max(2, Math.round(pad * 0.34))
   return new ImageResponse(
     (
       <div
@@ -47,17 +50,43 @@ export async function iconResponse(size: number) {
           alignItems: "center",
           justifyContent: "center",
           background: color.mask,
-          color: color.gold,
-          fontFamily: "Display",
-          fontWeight: 900,
-          fontSize: Math.round(size * 0.78),
-          lineHeight: 1,
         }}
       >
-        N
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: outer,
+            height: outer,
+            borderRadius: outer,
+            border: `${ring}px solid ${color.gold}`,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: pad,
+              height: pad,
+              borderRadius: pad,
+              background: color.gold,
+            }}
+          >
+            <div
+              style={{
+                width: via,
+                height: via,
+                borderRadius: via,
+                background: color.ink,
+              }}
+            />
+          </div>
+        </div>
       </div>
     ),
-    { width: size, height: size, fonts },
+    { width: size, height: size },
   )
 }
 
@@ -143,25 +172,22 @@ export async function cardResponse() {
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div
               style={{
                 display: "flex",
-                width: 36,
-                height: 36,
+                width: 30,
+                height: 30,
+                borderRadius: 15,
+                background: color.gold,
                 alignItems: "center",
                 justifyContent: "center",
-                background: color.gold,
-                color: color.ink,
-                fontFamily: "Display",
-                fontWeight: 900,
-                fontSize: 28,
-                lineHeight: 1,
+                boxShadow: `0 0 0 5px ${color.mask}, 0 0 0 8px ${color.gold}`,
               }}
             >
-              N
+              <div style={{ display: "flex", width: 9, height: 9, borderRadius: 5, background: color.ink }} />
             </div>
-            <div style={{ display: "flex" }}>notyourintelligence.dev</div>
+            <div style={{ display: "flex", marginLeft: 12 }}>notyourintelligence.dev</div>
           </div>
         </div>
       </div>

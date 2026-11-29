@@ -115,7 +115,7 @@ La pagina è una scheda elettronica: verde del solder mask per la superficie, bi
 - **Font** self-hosted in `assets/fonts`, sottoinsieme latin, 35 KB in tutto: Big Shoulders Display 900 e Martian Mono 400/600, licenza SIL OFL.
 - **Movimento** solo nella splash: dissolvenza, zoom della mappa verso l'Italia, pin che cade, anelli che pulsano. Con `prefers-reduced-motion` restano solo i cambi di stato.
 - **Accessibilità.** Coppie di testo sopra AA: bianco su verde 8,7:1, verde chiaro su verde 6,2:1, oro su verde 5,9:1, inchiostro su oro 10,4:1. Testo almeno a 16px, aree cliccabili almeno 48px, focus oro visibile.
-- **Immagini social.** La card 1200×630 (`/opengraph-image` e `/twitter-image`) è il poster del motto, con «Powered by» e i due siti. Favicon, apple touch icon e icone 192/512 sono una N dorata sul verde, senza la sigla LAI.
+- **Immagini social.** La card 1200×630 (`/opengraph-image` e `/twitter-image`) è il poster del motto, con «Powered by» e i due siti. Favicon, apple touch icon e icone 192/512 sono il bersaglio dorato sul verde, senza lettere.
 
 Le schermate non sono nel repository.
 
