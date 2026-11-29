@@ -10,7 +10,7 @@ import { site } from "@/lib/site"
 export type Community = {
   /** Full name, as the community writes it. */
   name: string
-  /** Short tag shown in gold before the name, e.g. "LAI". Optional. */
+  /** Short tag shown in gold before the name, on that community's map label only. Optional. */
   short?: string
   /** City of the pin. Leave it out for a nationwide community. */
   city?: string

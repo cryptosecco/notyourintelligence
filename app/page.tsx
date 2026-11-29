@@ -9,7 +9,7 @@ const coordinates = `${worldMap.italy.lat.toFixed(2)}° N  ${worldMap.italy.lon.
 
 export default function HomePage() {
   return (
-    <>
+    <div className="screen">
       <div className="poster">
         <header className="bar">
           <p className="coords" aria-hidden="true">
@@ -53,6 +53,6 @@ export default function HomePage() {
           </ul>
         </nav>
       </footer>
-    </>
+    </div>
   )
 }

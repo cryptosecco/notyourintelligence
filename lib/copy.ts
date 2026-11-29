@@ -28,7 +28,7 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-${site.organization} (${site.shortName}) is the Italian community for people who run AI locally, on their own hardware. This site is one page, in English. The words are in the HTML and do not depend on JavaScript.
+${site.organization} is the Italian community for people who run AI locally, on their own hardware. This site is one page, in English. The words are in the HTML and do not depend on JavaScript.
 
 ## Page
 
@@ -57,7 +57,6 @@ export function jsonLd() {
         "@type": "Organization",
         "@id": `${site.url}/#organization`,
         name: site.organization,
-        alternateName: site.shortName,
         url: site.url,
         slogan: site.motto,
         description: site.description,

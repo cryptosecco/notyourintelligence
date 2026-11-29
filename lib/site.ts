@@ -5,20 +5,19 @@
 export const site = {
   name: "Not Your Intelligence",
   organization: "Local AI Italia",
-  shortName: "LAI",
   motto: "Not your compute, not your intelligence.",
   description:
-    "Local AI Italia (LAI) is the Italian community for people who run AI on their own hardware. Not your compute, not your intelligence.",
+    "Local AI Italia is the Italian community for people who run AI on their own hardware. Not your compute, not your intelligence.",
   summary:
-    "Local AI Italia (LAI) is the Italian community for people who run AI on their own hardware.",
-  /** The home's line under the motto. Same meaning as summary, without the community's name: the home shows no LAI brand. */
+    "Local AI Italia is the Italian community for people who run AI on their own hardware.",
+  /** The home's line under the motto. Same meaning as summary, without the community's name. */
   lede: "The Italian community for people who run AI on their own hardware.",
   url: "https://notyourintelligence.dev",
   /** Public repository. Communities ask to join the map with its issue form. */
   repo: "https://github.com/cryptosecco/notyourintelligence",
   locale: "en_US",
   language: "en",
-  updated: "2026-11-28",
+  updated: "2026-11-29",
   telegram: {
     href: "https://t.me/Local_AI_Itlia",
     label: "Join Local AI Italia on Telegram",

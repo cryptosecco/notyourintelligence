@@ -40,10 +40,12 @@ function loadFonts() {
   return fontsLoading
 }
 
-export async function iconResponse(size: number) {
-  const fonts = await loadFonts()
-  const small = size < 64
-  const border = Math.max(2, Math.round(size * 0.035))
+/** The page's fiducial: a gold ring, a gold pad, a dark via. No letters. */
+export function iconResponse(size: number) {
+  const outer = Math.round(size * 0.62)
+  const ring = Math.max(1, Math.round(size * 0.035))
+  const pad = Math.round(outer * 0.56)
+  const via = Math.max(2, Math.round(pad * 0.34))
 
   return new ImageResponse(
     (
@@ -62,21 +64,36 @@ export async function iconResponse(size: number) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: small ? 0 : `${Math.round(size * 0.05)}px ${Math.round(size * 0.08)}px`,
-            border: small ? "none" : `${border}px solid ${color.gold}`,
-            color: color.gold,
-            fontFamily: "Display",
-            fontWeight: 900,
-            fontSize: Math.round(size * (small ? 0.72 : 0.36)),
-            lineHeight: 1,
-            letterSpacing: small ? -0.5 : 0,
+            width: outer,
+            height: outer,
+            borderRadius: outer,
+            border: `${ring}px solid ${color.gold}`,
           }}
         >
-          {site.shortName}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: pad,
+              height: pad,
+              borderRadius: pad,
+              background: color.gold,
+            }}
+          >
+            <div
+              style={{
+                width: via,
+                height: via,
+                borderRadius: via,
+                background: color.ink,
+              }}
+            />
+          </div>
         </div>
       </div>
     ),
-    { width: size, height: size, fonts },
+    { width: size, height: size },
   )
 }
 
@@ -133,24 +150,18 @@ export async function cardResponse() {
             color: color.silkDim,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                display: "flex",
-                padding: "6px 12px 4px",
-                border: `3px solid ${color.gold}`,
-                color: color.gold,
-                fontFamily: "Display",
-                fontWeight: 900,
-                fontSize: 40,
-                lineHeight: 1,
-              }}
-            >
-              {site.shortName}
-            </div>
-            <div style={{ display: "flex", color: color.silk, letterSpacing: 2 }}>
-              {site.organization.toUpperCase()}
-            </div>
+          <div
+            style={{
+              display: "flex",
+              color: color.gold,
+              fontFamily: "Display",
+              fontWeight: 900,
+              fontSize: 42,
+              lineHeight: 1,
+              letterSpacing: 1,
+            }}
+          >
+            {site.organization.toUpperCase()}
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>

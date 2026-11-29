@@ -79,29 +79,42 @@ a {
   transform: none;
 }
 
+/* ---------- One window: motto, line, button, coordinates, footer ---------- */
+
+.screen {
+  height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+html:has(.screen),
+html:has(.screen) body {
+  height: 100%;
+  overflow: clip;
+}
+
 /* ---------- Poster: the first screen ---------- */
 
 .poster {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 0;
   display: grid;
-  grid-template-rows: 1fr;
-  gap: clamp(1.5rem, 4vh, 3rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vh, 1.5rem);
   padding: var(--gutter);
-  padding-bottom: calc(var(--gutter) * 1.5);
-  overflow-x: clip;
+  overflow: clip;
 }
 
-/* The top bar holds only the coordinates of the pin, so it shows only where they fit beside nothing else. */
+/* The top bar holds only the coordinates of the pin. It stays in the grid so the hero remains the second row. */
 .bar {
-  display: none;
+  display: flex;
   justify-content: flex-end;
+  min-height: 0;
 }
 
 .coords {
+  display: none;
   margin: 0;
-  display: flex;
   align-items: center;
   gap: 0.75rem;
   color: var(--silk-dim);
@@ -121,23 +134,29 @@ a {
 
 .hero {
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: clamp(2rem, 5vh, 3.5rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vh, 2.5rem);
   min-height: 0;
+  min-width: 0;
 }
 
 .motto-box {
-  container-type: inline-size;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
 }
 
 /*
  * Each line gets font-size = block width / its width in em, so all four run edge to edge.
- * The block takes the full width, or less when the free height is the limit (--k = height per width).
- * Narrow screens: the width, capped by the viewport's height. Wide screens: the box's own height.
+ * The block takes the full width of its box, or less when the free height is the limit
+ * (--k = height per width). The 2px keeps the line boxes inside the box.
  */
 .motto {
-  --bw: min(100cqw, (100svh - 10rem) / var(--k));
+  --bw: min(100cqw, (100cqh - 2px) / var(--k));
   width: var(--bw);
+  max-width: 100%;
   margin: 0;
   color: var(--silk);
   font-family: var(--font-display);
@@ -196,6 +215,11 @@ a {
     box-shadow 0.2s var(--ease-quart);
 }
 
+.cta span,
+.submit span {
+  min-width: 0;
+}
+
 .cta svg {
   flex: none;
   width: 1.5rem;
@@ -212,17 +236,13 @@ a {
 }
 
 @media (min-width: 40rem) {
-  .poster {
-    grid-template-rows: auto 1fr;
-  }
-
-  .bar {
+  .coords {
     display: flex;
   }
 
   .cta {
     width: auto;
-    min-width: 20rem;
+    min-width: min(100%, 20rem);
   }
 }
 
@@ -235,15 +255,13 @@ a {
   }
 
   .motto-box {
-    container-type: size;
-    display: flex;
+    align-self: stretch;
     align-items: flex-end;
     height: 100%;
-    min-height: 12rem;
   }
 
   .motto {
-    --bw: min(100cqw, 100cqh / var(--k));
+    --bw: min(100cqw, (100cqh - 2px) / var(--k));
   }
 
   .aside {
@@ -259,7 +277,7 @@ a {
 /* ---------- Footer ---------- */
 
 .foot {
-  padding: 1.75rem var(--gutter) calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
   background: var(--mask-deep);
   color: var(--silk-dim);
 }
@@ -302,6 +320,7 @@ a {
   margin: 0;
   padding: 0;
   border: 0;
+  overflow: hidden;
   color: var(--silk);
   background-color: var(--mask-deep);
   background-image: radial-gradient(
@@ -339,10 +358,12 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
   padding: calc(var(--gutter) + env(safe-area-inset-top, 0px)) var(--gutter) 0.5rem;
 }
 
 .splash-title {
+  min-width: 0;
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 4.5vw, 3.5rem);
@@ -620,7 +641,7 @@ a {
 
 /*
  * The flag closes the name row, on the label's right edge like the arrow below it.
- * Its foot sits on the text's baseline and it is as tall as the LAI caps.
+ * Its foot sits on the text's baseline and it is as tall as the tag's caps.
  * When the label opens it unrolls from the hoist: green, then white, then red.
  */
 .pin-flag {
@@ -717,9 +738,10 @@ a {
 /* Under the map: how to use it and the plain link on the left, the way onto the map on the right. */
 .splash-foot {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem 2rem;
+  min-width: 0;
   padding: 0.75rem var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
 }
 
@@ -739,6 +761,8 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
   min-height: 48px;
   padding: 0.6rem 0.85rem 0.6rem 1rem;
   border: 1.5px solid var(--silk-dim);
@@ -767,7 +791,11 @@ a {
 
 @media (max-width: 48rem) {
   .splash-foot {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .submit {
+    width: 100%;
   }
 }
 
