@@ -40,7 +40,9 @@ export const site = {
   /** Words of the home's button and of the map splash. Interface only: not in the Markdown or llms.txt. */
   join: {
     cta: "Join your Local AI community",
-    title: "Join Local AI Italia",
+    title: "Join the movement",
+    /** Two lines under the splash title. From the manifesto, not the community name. */
+    lines: ["The model runs on hardware you own.", "Weights you cannot turn off are not yours."],
     hintPointer: "Point at the pin on Italy. Click it to open the Telegram group.",
     hintTouch: "Tap the pin on Italy, then tap Join on Telegram.",
     /** Words of a label's button, by the kind of link in data/communities.json. */

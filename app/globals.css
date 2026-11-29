@@ -360,11 +360,18 @@ html:has(.screen) body {
 
 .splash-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   min-width: 0;
   padding: calc(var(--gutter) + env(safe-area-inset-top, 0px)) var(--gutter) 0.5rem;
+}
+
+.splash-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .splash-title {
@@ -375,6 +382,14 @@ html:has(.screen) body {
   font-weight: 900;
   line-height: 0.95;
   text-transform: uppercase;
+}
+
+.splash-line {
+  margin: 0;
+  color: var(--silk);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .close {
@@ -842,6 +857,10 @@ html:has(.screen) body {
 
   .splash-title {
     font-size: 1.75rem;
+  }
+
+  .splash-line {
+    display: none;
   }
 
   .splash-foot {

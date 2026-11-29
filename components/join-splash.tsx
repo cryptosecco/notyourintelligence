@@ -144,9 +144,16 @@ export function JoinSplash() {
 
       <dialog ref={dialogRef} className="splash" aria-labelledby="splash-title" onClose={onSplashClose}>
         <div className="splash-bar">
-          <h2 id="splash-title" className="splash-title">
-            {site.join.title}
-          </h2>
+          <div className="splash-lead">
+            <h2 id="splash-title" className="splash-title">
+              {site.join.title}
+            </h2>
+            {site.join.lines.map((line) => (
+              <p key={line} className="splash-line">
+                {line}
+              </p>
+            ))}
+          </div>
           <button type="button" className="close" onClick={() => dialogRef.current?.close()}>
             <span className="close-text">{site.join.close}</span>
             <kbd className="kbd">Esc</kbd>
