@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-11-29
+
+- Pagina /about con Stocastic Parrot e Domslab.
+- Nel piè restano le altre pagine e agentisallyouneed.dev.
+
 ## 1.0.2 — 2026-11-29
 
 - Lo splash dice «Join the movement» e due frasi del manifesto.
