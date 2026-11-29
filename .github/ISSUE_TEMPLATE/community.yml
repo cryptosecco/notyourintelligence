@@ -13,8 +13,8 @@ body:
     id: name
     attributes:
       label: Community name
-      description: As you write it. A short tag is welcome too, like "LAI" for Local AI Italia.
-      placeholder: Local AI Italia (LAI)
+      description: As you write it. A short tag is welcome too.
+      placeholder: Local AI Italia
     validations:
       required: true
   - type: input
