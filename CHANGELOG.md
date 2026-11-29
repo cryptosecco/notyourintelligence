@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7 — 2026-11-29
+
+- Anteprima, descrizione, card, JSON-LD e llms.txt parlano di una community mondiale. Niente Italia nel titolo.
+- JSON-LD `areaServed`: Worldwide. Nessun `geo.region`.
+
 ## 1.0.6 — 2026-11-29
 
 - Tolto «Or open Telegram» sotto la mappa.
