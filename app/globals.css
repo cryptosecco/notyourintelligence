@@ -856,6 +856,50 @@ html:has(.screen) body {
   font-weight: 600;
 }
 
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 4vh, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  max-width: 36rem;
+  color: var(--silk);
+  text-decoration: none;
+}
+
+.about-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, var(--silk) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.about-line {
+  color: var(--silk-dim);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.about-list a:hover .about-name {
+  color: var(--gold);
+  text-decoration-color: currentColor;
+}
+
 body > main#content:not(.hero) {
   min-height: 100svh;
   display: grid;

@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${site.url}${site.about.href}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${site.url}/index.md`,
       lastModified,
       changeFrequency: "monthly",
@@ -25,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}${site.manifesto.markdown}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${site.url}${site.about.markdown}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.4,

@@ -51,7 +51,7 @@ function markdownLink(path: string, relation: "alternate" | "canonical") {
   }
 }
 
-const agentFiles = ["/llms.txt", "/llms-full.txt", "/index.md", "/manifesto.md"]
+const agentFiles = ["/llms.txt", "/llms-full.txt", "/index.md", "/manifesto.md", "/about.md"]
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -61,6 +61,7 @@ const nextConfig: NextConfig = {
       { source: "/(.*)", headers: securityHeaders },
       { source: "/", headers: [markdownLink("/index.md", "alternate")] },
       { source: "/manifesto", headers: [markdownLink("/manifesto.md", "alternate")] },
+      { source: "/about", headers: [markdownLink("/about.md", "alternate")] },
       ...agentFiles.map((source) => ({
         source,
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
@@ -72,6 +73,10 @@ const nextConfig: NextConfig = {
       {
         source: "/manifesto.md",
         headers: [markdownLink(`${site.url}/manifesto`, "canonical")],
+      },
+      {
+        source: "/about.md",
+        headers: [markdownLink(`${site.url}/about`, "canonical")],
       },
     ]
   },

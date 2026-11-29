@@ -44,7 +44,7 @@ export default function ManifestoPage() {
         ))}
         <p className="sheet-last">{site.motto}</p>
       </main>
-      <SiteFooter page={{ href: "/", label: site.manifesto.back }} />
+      <SiteFooter here={site.manifesto.href} />
     </div>
   )
 }

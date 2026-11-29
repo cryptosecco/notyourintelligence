@@ -12,6 +12,7 @@ ${site.summary}
 
 - [${site.telegram.label}](${site.telegram.href})
 - [${site.manifesto.label}](${site.url}${site.manifesto.href})
+- [${site.about.label}](${site.url}${site.about.href})
 
 ## Elsewhere
 
@@ -31,6 +32,16 @@ ${site.motto}
 `
 }
 
+export function aboutMarkdown(): string {
+  const entries = site.about.entries.map((entry) => `## ${entry.label}\n\n${entry.line}\n\n- [${entry.label}](${entry.href})`).join("\n\n")
+  return `# ${site.about.title}
+
+${entries}
+
+- [${site.manifesto.back}](${site.url}/)
+`
+}
+
 export function llmsTxt(): string {
   const elsewhere = site.elsewhere
     .map((link) => `- [${link.label}](${link.href})`)
@@ -45,7 +56,8 @@ ${site.organization} is the Italian community for people who run AI locally, on 
 
 - [${site.name}](${site.url}/index.md): home page, in Markdown
 - [${site.manifesto.label}](${site.url}${site.manifesto.markdown}): ${site.manifesto.description}
-- [Full text](${site.url}/llms-full.txt): both pages in one file
+- [${site.about.label}](${site.url}${site.about.markdown}): ${site.about.description}
+- [Full text](${site.url}/llms-full.txt): the pages in one file
 
 ## Community
 
@@ -58,7 +70,7 @@ ${elsewhere}
 }
 
 export function llmsFull(): string {
-  return `${llmsTxt()}---\n\n${pageMarkdown()}\n\n---\n\n${manifestoMarkdown()}`
+  return `${llmsTxt()}---\n\n${pageMarkdown()}\n\n---\n\n${manifestoMarkdown()}\n\n---\n\n${aboutMarkdown()}`
 }
 
 export function jsonLd() {

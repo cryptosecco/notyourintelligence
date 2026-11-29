@@ -40,7 +40,7 @@ export default function HomePage() {
           </div>
         </main>
       </div>
-      <SiteFooter page={{ href: site.manifesto.href, label: site.manifesto.label }} />
+      <SiteFooter here="/" />
     </div>
   )
 }

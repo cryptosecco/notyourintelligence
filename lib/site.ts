@@ -26,6 +26,25 @@ export const site = {
       "Weights you cannot turn off are not yours.",
     ],
   },
+  about: {
+    href: "/about",
+    markdown: "/about.md",
+    label: "About",
+    title: "About",
+    description: "This site is powered by Stocastic Parrot. Domslab is Doms' lab for AI products.",
+    entries: [
+      {
+        href: "https://stocasticparrot.ai/en",
+        label: "Stocastic Parrot",
+        line: "This site is powered by Stocastic Parrot.",
+      },
+      {
+        href: "https://domslab.domenicogagliardi.com",
+        label: "Domslab",
+        line: "Doms builds AI products in his own lab.",
+      },
+    ],
+  },
   telegram: {
     href: "https://t.me/Local_AI_Itlia",
     label: "Join Local AI Italia on Telegram",
@@ -45,11 +64,7 @@ export const site = {
     fallback: "Or open",
     close: "Close",
   },
-  credits: [
-    { href: "https://stocasticparrot.ai/en", label: "Powered by StocasticParrot.ai" },
-    { href: "https://domslab.domenicogagliardi.com", label: "Domslab" },
-    { href: "https://agentisallyouneed.dev", label: "agentisallyouneed.dev" },
-  ],
+  credits: [{ href: "https://agentisallyouneed.dev", label: "agentisallyouneed.dev" }],
   elsewhere: [
     { href: "https://stocasticparrot.ai/en", label: "Stocastic Parrot" },
     { href: "https://x.com/ilseccoz", label: "Danilo on X" },
