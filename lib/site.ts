@@ -3,10 +3,10 @@ export const site = {
   organization: "Local AI Italia",
   motto: "Not your compute, not your intelligence.",
   description:
-    "Local AI Italia is the Italian community for people who run AI on their own hardware. Not your compute, not your intelligence.",
+    "Local AI Italia is the community for people who run AI on their own hardware. Not your compute, not your intelligence.",
   summary:
-    "Local AI Italia is the Italian community for people who run AI on their own hardware.",
-  lede: "The Italian community for people who run AI on their own hardware.",
+    "Local AI Italia is the community for people who run AI on their own hardware.",
+  lede: "The community for people who run AI on their own hardware.",
   url: "https://notyourintelligence.dev",
   repo: "https://github.com/cryptosecco/notyourintelligence",
   locale: "en_US",
@@ -61,8 +61,8 @@ export const site = {
     cta: "Join your Local AI community",
     title: "Join the movement",
     lines: ["The model runs on hardware you own.", "Weights you cannot turn off are not yours."],
-    hintPointer: "Point at the pin on Italy. Click it to open the Telegram group.",
-    hintTouch: "Tap the pin on Italy, then tap Join on Telegram.",
+    hintPointer: "Point at the pin. Click it to open the Telegram group.",
+    hintTouch: "Tap the pin, then tap Join on Telegram.",
     actions: {
       telegram: "Join on Telegram",
       discord: "Join on Discord",

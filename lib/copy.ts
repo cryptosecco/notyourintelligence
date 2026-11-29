@@ -55,7 +55,7 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-${site.organization} is the Italian community for people who run AI locally, on their own hardware. This site is in English. The words are in the HTML and do not depend on JavaScript.
+${site.organization} is the community for people who run AI locally, on their own hardware. This site is in English. The words are in the HTML and do not depend on JavaScript.
 
 ## Pages
 

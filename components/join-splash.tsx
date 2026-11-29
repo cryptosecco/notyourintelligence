@@ -9,7 +9,6 @@ import { worldMap } from "@/lib/map"
 import { site } from "@/lib/site"
 
 const telegram = site.telegram.href
-const telegramShort = telegram.replace(/^https:\/\//, "")
 const submitHref = `${site.repo}/issues/new?template=community.yml`
 const mapSrc: string = worldMapAsset.src
 const lead = communities[0]
@@ -171,7 +170,7 @@ export function JoinSplash() {
             <span className="hint-fallback">
               {site.join.fallback}{" "}
               <a href={telegram} target="_blank" rel="noopener noreferrer">
-                {telegramShort}
+                Telegram
               </a>
             </span>
           </p>
