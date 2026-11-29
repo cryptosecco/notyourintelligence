@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 — 2026-11-29
+
+- About: Danilo e Domenico, con i siti e il logo di X. Niente «Powered by».
+- Favicon: il bersaglio dorato.
+- Card social con i due nomi e i due siti.
+
 ## 1.0.3 — 2026-11-29
 
 - Pagina /about con Stocastic Parrot e Domslab.
