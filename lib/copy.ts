@@ -55,7 +55,7 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-${site.organization} is the community for people who run AI locally, on their own hardware. This site is in English. The words are in the HTML and do not depend on JavaScript.
+${site.name} is a worldwide community for people who run AI locally, on their own hardware. This site is in English. The words are in the HTML and do not depend on JavaScript.
 
 ## Pages
 
@@ -85,11 +85,12 @@ export function jsonLd() {
       {
         "@type": "Organization",
         "@id": `${site.url}/#organization`,
-        name: site.organization,
+        name: site.name,
         url: site.url,
         slogan: site.motto,
         description: site.description,
         logo: `${site.url}/apple-icon`,
+        areaServed: "Worldwide",
         sameAs: [site.telegram.href, site.url],
       },
       {

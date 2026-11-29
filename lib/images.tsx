@@ -8,7 +8,7 @@ import { site } from "@/lib/site"
 
 export const cardSize = { width: 1200, height: 630 }
 export const cardContentType = "image/png"
-export const cardAlt = `${site.motto} ${site.organization}.`
+export const cardAlt = site.motto
 
 const color = {
   mask: "#0d4f2e",
@@ -141,19 +141,6 @@ export async function cardResponse() {
             color: color.silkDim,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              color: color.gold,
-              fontFamily: "Display",
-              fontWeight: 900,
-              fontSize: 42,
-              lineHeight: 1,
-              letterSpacing: 1,
-            }}
-          >
-            {site.organization.toUpperCase()}
-          </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 18 }}>
             {site.about.people.map((person) => (
               <div key={person.name} style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>

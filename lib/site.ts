@@ -1,15 +1,12 @@
 export const site = {
   name: "Not Your Intelligence",
-  organization: "Local AI Italia",
   motto: "Not your compute, not your intelligence.",
   description:
-    "Local AI Italia is the community for people who run AI on their own hardware. Not your compute, not your intelligence.",
-  summary:
-    "Local AI Italia is the community for people who run AI on their own hardware.",
-  lede: "The community for people who run AI on their own hardware.",
+    "A worldwide community for people who run AI on their own hardware. Not your compute, not your intelligence.",
+  summary: "A worldwide community for people who run AI on their own hardware.",
+  lede: "A worldwide community for people who run AI on their own hardware.",
   url: "https://notyourintelligence.dev",
   repo: "https://github.com/cryptosecco/notyourintelligence",
-  locale: "en_US",
   language: "en",
   updated: "2026-11-29",
   manifesto: {
@@ -55,7 +52,7 @@ export const site = {
   },
   telegram: {
     href: "https://t.me/Local_AI_Itlia",
-    label: "Join Local AI Italia on Telegram",
+    label: "Join on Telegram",
   },
   join: {
     cta: "Join your Local AI community",
@@ -82,4 +79,4 @@ export const site = {
   ],
 } as const
 
-export const title = `${site.name} — ${site.organization}`
+export const title = site.name

@@ -5,7 +5,7 @@ import { site } from "@/lib/site"
 
 const pageTitle = site.about.label
 const socialTitle = `${pageTitle} — ${site.name}`
-const cardAlt = `${site.motto} ${site.organization}.`
+const cardAlt = site.motto
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: socialTitle,
     description: site.about.description,
-    locale: site.locale,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: cardAlt }],
   },
   twitter: {
