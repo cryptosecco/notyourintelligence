@@ -1,7 +1,8 @@
 {
   "name": "notyourintelligence",
+  "version": "1.0.8",
   "private": true,
-  "description": "Local AI Italia — not your compute, not your intelligence.",
+  "description": "Not your compute, not your intelligence.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

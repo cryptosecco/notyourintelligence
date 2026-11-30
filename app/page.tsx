@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react"
 
 import { JoinSplash } from "@/components/join-splash"
+import { SiteFooter } from "@/components/site-footer"
 import { worldMap } from "@/lib/map"
 import { LINE_HEIGHT, PAUSE, mottoLines, mottoRatio } from "@/lib/motto"
 import { site } from "@/lib/site"
@@ -9,7 +10,7 @@ const coordinates = `${worldMap.italy.lat.toFixed(2)}° N  ${worldMap.italy.lon.
 
 export default function HomePage() {
   return (
-    <>
+    <div className="screen">
       <div className="poster">
         <header className="bar">
           <p className="coords" aria-hidden="true">
@@ -17,7 +18,6 @@ export default function HomePage() {
             {coordinates}
           </p>
         </header>
-
         <main id="content" className="hero">
           <div className="motto-box">
             <h1
@@ -34,25 +34,13 @@ export default function HomePage() {
               ))}
             </h1>
           </div>
-
           <div className="aside">
             <p className="summary">{site.lede}</p>
             <JoinSplash />
           </div>
         </main>
       </div>
-
-      <footer className="foot">
-        <nav aria-label="Credits">
-          <ul>
-            {site.credits.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </footer>
-    </>
+      <SiteFooter here="/" />
+    </div>
   )
 }

@@ -6,14 +6,9 @@ import { ImageResponse } from "next/og"
 import { LINE_HEIGHT, PAUSE, mottoLines, mottoRatio } from "@/lib/motto"
 import { site } from "@/lib/site"
 
-/**
- * The mark and the social card, in the page's style: solder-mask green, silkscreen white, gold.
- * Fonts are the static TTF cuts of the page's fonts (assets/fonts, SIL OFL), read at build time.
- */
-
 export const cardSize = { width: 1200, height: 630 }
 export const cardContentType = "image/png"
-export const cardAlt = `${site.motto} ${site.organization}.`
+export const cardAlt = site.motto
 
 const color = {
   mask: "#0d4f2e",
@@ -40,11 +35,11 @@ function loadFonts() {
   return fontsLoading
 }
 
-export async function iconResponse(size: number) {
-  const fonts = await loadFonts()
-  const small = size < 64
-  const border = Math.max(2, Math.round(size * 0.035))
-
+export function iconResponse(size: number) {
+  const outer = Math.round(size * 0.62)
+  const ring = Math.max(1, Math.round(size * 0.035))
+  const pad = Math.round(outer * 0.56)
+  const via = Math.max(2, Math.round(pad * 0.34))
   return new ImageResponse(
     (
       <div
@@ -62,21 +57,36 @@ export async function iconResponse(size: number) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: small ? 0 : `${Math.round(size * 0.05)}px ${Math.round(size * 0.08)}px`,
-            border: small ? "none" : `${border}px solid ${color.gold}`,
-            color: color.gold,
-            fontFamily: "Display",
-            fontWeight: 900,
-            fontSize: Math.round(size * (small ? 0.72 : 0.36)),
-            lineHeight: 1,
-            letterSpacing: small ? -0.5 : 0,
+            width: outer,
+            height: outer,
+            borderRadius: outer,
+            border: `${ring}px solid ${color.gold}`,
           }}
         >
-          {site.shortName}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: pad,
+              height: pad,
+              borderRadius: pad,
+              background: color.gold,
+            }}
+          >
+            <div
+              style={{
+                width: via,
+                height: via,
+                borderRadius: via,
+                background: color.ink,
+              }}
+            />
+          </div>
         </div>
       </div>
     ),
-    { width: size, height: size, fonts },
+    { width: size, height: size },
   )
 }
 
@@ -84,7 +94,6 @@ export async function cardResponse() {
   const fonts = await loadFonts()
   const pad = 60
   const blockWidth = Math.floor((cardSize.height - 2 * pad) / mottoRatio)
-
   return new ImageResponse(
     (
       <div
@@ -121,7 +130,6 @@ export async function cardResponse() {
             )
           })}
         </div>
-
         <div
           style={{
             display: "flex",
@@ -133,26 +141,25 @@ export async function cardResponse() {
             color: color.silkDim,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                display: "flex",
-                padding: "6px 12px 4px",
-                border: `3px solid ${color.gold}`,
-                color: color.gold,
-                fontFamily: "Display",
-                fontWeight: 900,
-                fontSize: 40,
-                lineHeight: 1,
-              }}
-            >
-              {site.shortName}
-            </div>
-            <div style={{ display: "flex", color: color.silk, letterSpacing: 2 }}>
-              {site.organization.toUpperCase()}
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 18 }}>
+            {site.about.people.map((person) => (
+              <div key={person.name} style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    color: color.gold,
+                    fontFamily: "Display",
+                    fontWeight: 900,
+                    fontSize: 40,
+                    lineHeight: 1,
+                  }}
+                >
+                  {person.name.toUpperCase()}
+                </div>
+                <div style={{ display: "flex", fontSize: 18 }}>{person.site.label}</div>
+              </div>
+            ))}
           </div>
-
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div
               style={{

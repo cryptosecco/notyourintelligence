@@ -39,14 +39,19 @@ const securityHeaders = [
     value: "search=yes, ai-input=yes, ai-train=yes",
   },
   { key: "tdm-reservation", value: "0" },
-  {
-    key: "Link",
-    value:
-      '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"',
-  },
 ]
 
-const agentFiles = ["/llms.txt", "/llms-full.txt", "/index.md"]
+const describedBy = '</llms.txt>; rel="describedby"; type="text/plain"'
+
+function markdownLink(path: string, relation: "alternate" | "canonical") {
+  const type = relation === "alternate" ? '; type="text/markdown"' : ""
+  return {
+    key: "Link",
+    value: `${describedBy}, <${path}>; rel="${relation}"${type}`,
+  }
+}
+
+const agentFiles = ["/llms.txt", "/llms-full.txt", "/index.md", "/manifesto.md", "/about.md"]
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -54,18 +59,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      { source: "/", headers: [markdownLink("/index.md", "alternate")] },
+      { source: "/manifesto", headers: [markdownLink("/manifesto.md", "alternate")] },
+      { source: "/about", headers: [markdownLink("/about.md", "alternate")] },
       ...agentFiles.map((source) => ({
         source,
         headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       })),
       {
         source: "/index.md",
-        headers: [
-          {
-            key: "Link",
-            value: `</llms.txt>; rel="describedby"; type="text/plain", <${site.url}/>; rel="canonical"`,
-          },
-        ],
+        headers: [markdownLink(`${site.url}/`, "canonical")],
+      },
+      {
+        source: "/manifesto.md",
+        headers: [markdownLink(`${site.url}/manifesto`, "canonical")],
+      },
+      {
+        source: "/about.md",
+        headers: [markdownLink(`${site.url}/about`, "canonical")],
       },
     ]
   },
