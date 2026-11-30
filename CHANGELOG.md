@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8 — 2026-11-30
+
+- Il click sull’Italia e gli altri link Telegram aprono https://t.me/Local_AI_Italia. Lo slug di prima aveva un refuso.
+
 ## 1.0.7 — 2026-11-29
 
 - Anteprima, descrizione, card, JSON-LD e llms.txt parlano di una community mondiale. Niente Italia nel titolo.

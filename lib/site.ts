@@ -51,7 +51,7 @@ export const site = {
     ],
   },
   telegram: {
-    href: "https://t.me/Local_AI_Itlia",
+    href: "https://t.me/Local_AI_Italia",
     label: "Join on Telegram",
   },
   join: {

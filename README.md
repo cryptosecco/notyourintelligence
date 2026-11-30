@@ -159,7 +159,7 @@ Codice MIT (`LICENSE`). La mappa viene da Natural Earth, pubblico dominio. I fon
 
 1. Tenere un `h1` per pagina, il link al Telegram sulla home, i link nel piè e un `main` con `id="content"`. Home, manifesto e about stanno in `100dvh` senza scroll del documento.
 2. Se cambia il testo, cambiarlo in `lib/site.ts` e aggiornare `site.updated`. Da lì escono HTML, Markdown, llms.txt, metadata e JSON-LD. Se cambia il motto, rimisurare le righe in `lib/motto.ts`: la build si ferma se ne manca una.
-3. Lo slug Telegram è `Local_AI_Itlia`, com'è pubblicato. Non correggerlo.
+3. Lo slug Telegram è `Local_AI_Italia`.
 4. Niente testo essenziale solo in componenti client o dietro uno script. Niente dati personali oltre ai link già in `lib/site.ts`.
 5. Font, script o immagini da un altro dominio vanno aggiunti alla CSP in `next.config.ts`.
 6. In `data/communities.json` entrano solo community approvate da una segnalazione su GitHub. Local AI Italia resta la prima voce.
